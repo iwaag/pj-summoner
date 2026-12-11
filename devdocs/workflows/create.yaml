@@ -1,0 +1,90 @@
+# Workflow definition (ag.workflow.v2). Edit here or in the workflow editor.
+schema: ag.workflow.v2
+id: create
+name: Create a project
+intent: |
+  Make a project that exists nowhere yet, for a wish. One request: the wish
+  (the requester's words) and, if there is one, the braindump it comes from
+  (in this catalog or the cluster's). A braindump is not required: a project
+  made on a whim, or before its braindump is written, is made with no ground
+  (because: []), the person's words kept in the entry's note. Refuse only
+  when a project here already covers the wish. Otherwise propose id, name,
+  intent, goals and the grounds if any, ask only when the words leave the id
+  or the intent open, make the project (and the sub-repositories asked for)
+  with wfe summon create, and record how
+  to ask it for work.
+serves:
+  when: "Make a project that exists nowhere yet, for a wish, with or without a braindump."
+  not: "A plan of several projects: propose. A project that already covers it: that project."
+  needs: "The wish (the person's words) and, if there is one, the braindump it comes from."
+documentation:
+  policy: custom
+  plan: false
+  reports: false
+  final: false
+execution:
+  agent: summoner-agent
+  profile: sonnet
+  session: run
+  guides: [agent/create.md]
+intake:
+  requests: true
+repositories:
+  project: {path: ., access: editable}
+nodes:
+  gather:
+    type: study
+    guide: agent/create/gather.md
+    name: Read the wish, the catalogs and the projects
+    description: |
+      Read the request, wfe catalog status, wfe catalog cluster status, the
+      braindump named (in full with its review; wfe catalog braindump show or
+      wfe catalog cluster show) or, if none was named, the one whose words
+      call for the wish in either catalog, if any; wfe summon status and
+      wfe list.
+      Write inputs.md.
+  decide:
+    type: do
+    guide: agent/create/decide.md
+    name: Refuse or propose
+    appearance: {icon: review, color: violet}
+    description: |
+      Refuse, without asking, only when a project here already covers the
+      wish. No braindump is no reason to refuse: the project is then made
+      with no ground. Otherwise propose id, name, intent, two or three goals,
+      the grounds (none is fine), and
+      any suggested later workflows (suggestion only). Write proposal.md.
+  ask:
+    type: do
+    guide: agent/create/ask.md
+    name: Ask the requester
+    description: |
+      Only when the words leave the id or the intent open: ask once with
+      wfe run ask, the proposal as default answer (a delegating run is asked
+      itself). Otherwise complete without asking; after a refusal complete
+      with No change: refused, <why>.
+  make:
+    type: do
+    guide: agent/create/make.md
+    name: Make the project
+    appearance: {icon: build, color: green}
+    description: |
+      wfe summon create <id> --name … --intent … --goal … [--because …]
+      [--subrepo study|wedo|<path>[=<description>]]… --author … --note …; keep the output in create.txt and attach it. A
+      refusal is reported as it is; --entry-only if the project exists but the
+      entry was refused. After a refusal of the wish complete with No change:
+      refused, <why>.
+  record:
+    type: do
+    guide: agent/create/record.md
+    name: Record the outcome
+    appearance: {icon: doc, color: slate}
+    description: |
+      Write outcome.md: what was made (id, repository, first commit,
+      workspace), the plan entry and its grounds, and how to ask the new
+      project for work. The node's outcome is that in two lines.
+edges:
+  - {from: gather, to: decide}
+  - {from: decide, to: ask}
+  - {from: ask, to: make}
+  - {from: make, to: record}
