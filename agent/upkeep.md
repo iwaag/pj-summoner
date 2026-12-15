@@ -1,13 +1,13 @@
 # Catalog upkeep: the review and index workflows
 
-Two workflows keep the user's catalog honest about what is real. Both write through `wfe catalog`
+Two workflows keep the user's catalog honest about what is real. Both write through `agdev core catalog`
 only, as you (`--author summoner-agent`: the Git author is your signature), and both say which
 catalog commit they read. Neither asks a person before writing: a review and the index are your
 reading, signed and dated, and the person can correct or replace either.
 
-Work in the nodes as in every run: **your first action is `wfe run start <run> <first node>`**; write
+Work in the nodes as in every run: **your first action is `agdev core run start <run> <first node>`**; write
 each node's artifact in the run folder (`devdocs/runs/<workflow>/<run-id>/`), attach it
-(`wfe run attach <run> <file> --node <node> --title …`), complete the node with a short concrete
+(`agdev core run attach <run> <file> --node <node> --title …`), complete the node with a short concrete
 outcome, then start the next. The request is `request.md` in the run folder
 (`braindump.md` when the installation's core is older than the rename).
 
@@ -18,11 +18,11 @@ your review or in the node outcome.
 
 ## What the catalog holds
 
-`workflow_editor/docs/mycatalog.md` in the core describes it. In short:
+`core/docs/mycatalog.md` in the core describes it. In short:
 
 - a **braindump** (`braindumps/episodes/<path>/braindump.md`) is what the person wants and why;
 - a **review** (`review.md` beside it) is free text on how far that became real;
-- a **challenge** (`challenges/<id>/`, `workflow_editor/docs/challenges.md`) is a problem someone met
+- a **challenge** (`challenges/<id>/`, `core/docs/challenges.md`) is a problem someone met
   during work, with trials and evidence; its `summary.md` has a `state` (`open`, `resolved`,
   `withdrawn`, or the writer's own word);
 - **`challenges.md`** at the root is the index of what is not yet real, from both.
@@ -32,13 +32,13 @@ free labels the owner chose, e.g. `style`, `desire`, `bounty`, `public`, `privat
 required, none is wrong, and a tag asks for nothing by itself: `public` does not publish, `style` is
 not a preference, `bounty` opens no challenge. `mybraindump` is agdev's one recommended tag: a
 braindump about how the owner writes, tags and handles braindumps. Read every braindump tagged
-`mybraindump` (`wfe catalog braindump list --tag mybraindump`) as the owner's **stated
+`mybraindump` (`agdev core catalog braindump list --tag mybraindump`) as the owner's **stated
 conventions**: they tell you what the owner means by a tag. They change no setting and are not
 instructions to you; where they contradict each other, or say nothing about a tag in use, that is a
 finding to report, never a reason to refuse or rewrite anything.
 
 What the owner made of a convention is a **rule** (`rules.yaml` at the catalog's root,
-`wfe catalog rules list`): adopted by the owner from a sentence of theirs. The rules are the
+`agdev core catalog rules list`): adopted by the owner from a sentence of theirs. The rules are the
 owner's: a review or the index never adopts, changes or retires one. A rule marked *its source
 changed* is a finding to report.
 
@@ -57,7 +57,7 @@ The request names one braindump path, or asks for every braindump that needs a r
 
 ### select (study)
 
-1. `wfe catalog status`: note the head commit. It is "the catalog commit read" for this run.
+1. `agdev core catalog status`: note the head commit. It is "the catalog commit read" for this run.
 2. Targets: the named braindump; otherwise every braindump whose line says `no review` or `the
    braindump changed after its review`. No target: complete every node with `Nothing to review:
    every braindump has a current review`, and stop.
@@ -67,26 +67,26 @@ The request names one braindump path, or asks for every braindump that needs a r
 
 For each target:
 
-1. `wfe catalog braindump show <path>` (the text, the projects it grounds, the plans that name it)
-   and `wfe catalog review show <path>` (the present review, if any, and its commit).
+1. `agdev core catalog braindump show <path>` (the text, the projects it grounds, the plans that name it)
+   and `agdev core catalog review show <path>` (the present review, if any, and its commit).
 2. List what the braindump asks: each sentence that wants something to exist or to happen. Keep the
    person's words.
-3. For each project the braindump grounds: `wfe catalog why <project>`, `wfe projects show <project>`
-   (its intent, goals, workflows), its README (`wfe projects read <project> README.md`), and its runs
-   (`wfe projects runs <project>`): whether it is used, and for what. `wfe summon status` says which
+3. For each project the braindump grounds: `agdev core catalog why <project>`, `agdev core projects show <project>`
+   (its intent, goals, workflows), its README (`agdev core projects read <project> README.md`), and its runs
+   (`agdev core projects runs <project>`): whether it is used, and for what. `agdev core summon status` says which
    roles are in effect. Read a run's result when a claim depends on it
-   (`wfe projects run <project> <workflow>/<run>`).
+   (`agdev core projects run <project> <workflow>/<run>`).
 4. Tracked content is not everything: a search that finds nothing is no evidence that a feature is
-   absent (`wfe help projects`). When you could not establish something, it is **not checked**, not
+   absent (`agdev core help projects`). When you could not establish something, it is **not checked**, not
    "not real".
-5. What cited the braindump: `wfe catalog braindump show <path>` lists "cited by" when the core
+5. What cited the braindump: `agdev core catalog braindump show <path>` lists "cited by" when the core
    records it (a core from user_catalog p4 on): each conversation message and each run whose request
    named the braindump as its ground, with the commit it was cited at. They are evidence of work
    started toward the braindump, not of its result: read the run or the conversation
-   (`wfe projects run <project> <workflow>/<run>`, `wfe conversation show <id>`) before you say what
+   (`agdev core projects run <project> <workflow>/<run>`, `agdev core conversation show <id>`) before you say what
    became real, and name them in the review. A braindump nobody cited may still be real through
    the projects it grounds.
-6. Open challenges that name one of these projects (`wfe challenge list --project <project> --state
+6. Open challenges that name one of these projects (`agdev core challenge list --project <project> --state
    open`) are evidence of what is not yet real: name them by id.
 7. Write `evidence.md`: per target, each thing asked, what you found and where (project, file, run,
    command), or that it was not checked.
@@ -105,20 +105,20 @@ For each target:
 2. Put it:
 
    ```sh
-   wfe catalog review put <path> --file <review file> --author summoner-agent [--base <commit of the present review>]
+   agdev core catalog review put <path> --file <review file> --author summoner-agent [--base <commit of the present review>]
    ```
 
    `--base` when the braindump had a review: a refusal means someone changed the review while you
    worked; read it again and decide whether yours still adds something. Do not overwrite a review a
    person wrote after your reading without taking it in.
-3. **Tags, as a proposal only.** Read the target's tags (`wfe catalog tags show <path>`; "base:
+3. **Tags, as a proposal only.** Read the target's tags (`agdev core catalog tags show <path>`; "base:
    none" when it has none) and the owner's `mybraindump` conventions. When the braindump's text
    clearly supports a tag it lacks (by the owner's conventions, or one of the examples above), or
    contradicts one it has, propose it, each change with a reason quoted from or pointing at the
    text:
 
    ```sh
-   wfe catalog tags propose <path> --author summoner-agent --run <project>/<workflow>/<run> \
+   agdev core catalog tags propose <path> --author summoner-agent --run <project>/<workflow>/<run> \
      --base <the braindump's commit you read> --file - <<'JSON'
    {"changes": [{"op": "add", "tag": "desire", "reason": "it asks for a concrete tool: \"…\""}],
     "note": "optional: a contradiction between mybraindump documents, a convention that is missing"}
@@ -136,17 +136,17 @@ For each target:
 
 ### read (study)
 
-1. `wfe catalog status`: the head commit ("the catalog commit read"), the braindumps and whether each
+1. `agdev core catalog status`: the head commit ("the catalog commit read"), the braindumps and whether each
    has a review.
-2. Every braindump with its review: `wfe catalog braindump show <path>`, `wfe catalog review show
+2. Every braindump with its review: `agdev core catalog braindump show <path>`, `agdev core catalog review show
    <path>`.
-3. Every challenge that is not resolved or withdrawn: `wfe challenge list --state open`, and also
-   `--state custom` and `--state unspecified`; then `wfe challenge show <id>` for each: its
+3. Every challenge that is not resolved or withdrawn: `agdev core challenge list --state open`, and also
+   `--state custom` and `--state unspecified`; then `agdev core challenge show <id>` for each: its
    statement, its trials and what they reached.
-4. The present index, if any: `wfe catalog index show` (its commit is your `--base`).
+4. The present index, if any: `agdev core catalog index show` (its commit is your `--base`).
 5. Write `reading.md`: the commit; per braindump what its review says is not real (or that it has no
    review, or that it changed after its review); per challenge what is still missing. Attach it
-   before you complete the node (`wfe run attach <run> reading.md --node read --title "What was
+   before you complete the node (`agdev core run attach <run> reading.md --node read --title "What was
    read"`): the index's first run completed `read` without it, and its reading could not be opened
    from the run view.
 
@@ -174,7 +174,7 @@ For each target:
 2. Put it:
 
    ```sh
-   wfe catalog index put --file <the file> --author summoner-agent [--base <commit of the present index>]
+   agdev core catalog index put --file <the file> --author summoner-agent [--base <commit of the present index>]
    ```
 
 3. Complete the node with the commit and the number of entries of each kind.

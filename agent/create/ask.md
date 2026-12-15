@@ -1,7 +1,7 @@
 ## ask (do)
 
 Only when the words (the braindump, or the person's request when there is none) leave the id or the intent open (two plausible readings, or none): ask the
-requester once, `wfe run ask <run> ask --to person --question …`, with your proposal as the default
+requester once, `agdev core run ask <run> ask --to person --question …`, with your proposal as the default
 answer. When the requester is a run (a delegation), the question goes to it. Otherwise complete
 without asking: the request to make it is the agreement. After a refusal: complete
 `No change: refused, <why>`.

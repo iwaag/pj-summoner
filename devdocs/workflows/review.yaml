@@ -6,7 +6,7 @@ intent: |
   Keep the catalog's reviews true. For one named braindump, or for every
   braindump that has no review or changed after its review, read the
   braindump, the plan entries and projects that name it and what those
-  projects' records show, and write review.md beside it with wfe catalog
+  projects' records show, and write review.md beside it with agdev core catalog
   review put, as this agent: what the braindump asks, what exists now and
   where, what is not real, and what was not checked. Never edit a braindump.
   Writing no review, with the reason, is a valid result.
@@ -29,7 +29,7 @@ nodes:
     type: study
     name: Decide which braindumps
     description: |
-      Read the request and wfe catalog status. Write targets.md: the catalog
+      Read the request and agdev core catalog status. Write targets.md: the catalog
       commit read, and the braindumps to review (the one named, or each with
       no review or changed after its review), with the reason for each.
   read:
@@ -47,10 +47,10 @@ nodes:
     appearance: {icon: doc, color: teal}
     description: |
       Write each review as free Markdown (first line: the catalog commit
-      read) and put it with wfe catalog review put --author summoner-agent
+      read) and put it with agdev core catalog review put --author summoner-agent
       --base <the review's commit, when it had one>. Where the text clearly
       supports a tag it lacks or contradicts one it has, propose it with
-      wfe catalog tags propose (never set tags). Write outcome.md: per
+      agdev core catalog tags propose (never set tags). Write outcome.md: per
       braindump the commit written, or why none, and the proposal id.
 edges:
   - {from: select, to: read}

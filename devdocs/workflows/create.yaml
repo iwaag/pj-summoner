@@ -11,7 +11,7 @@ intent: |
   when a project here already covers the wish. Otherwise propose id, name,
   intent, goals and the grounds if any, ask only when the words leave the id
   or the intent open, make the project (and the sub-repositories asked for)
-  with wfe summon create, and record how
+  with agdev core summon create, and record how
   to ask it for work.
 serves:
   when: "Make a project that exists nowhere yet, for a wish, with or without a braindump."
@@ -37,11 +37,11 @@ nodes:
     guide: agent/create/gather.md
     name: Read the wish, the catalogs and the projects
     description: |
-      Read the request, wfe catalog status, wfe catalog cluster status, the
-      braindump named (in full with its review; wfe catalog braindump show or
-      wfe catalog cluster show) or, if none was named, the one whose words
-      call for the wish in either catalog, if any; wfe summon status and
-      wfe list.
+      Read the request, agdev core catalog status, agdev core catalog cluster status, the
+      braindump named (in full with its review; agdev core catalog braindump show or
+      agdev core catalog cluster show) or, if none was named, the one whose words
+      call for the wish in either catalog, if any; agdev core summon status and
+      agdev core list.
       Write inputs.md.
   decide:
     type: do
@@ -60,7 +60,7 @@ nodes:
     name: Ask the requester
     description: |
       Only when the words leave the id or the intent open: ask once with
-      wfe run ask, the proposal as default answer (a delegating run is asked
+      agdev core run ask, the proposal as default answer (a delegating run is asked
       itself). Otherwise complete without asking; after a refusal complete
       with No change: refused, <why>.
   make:
@@ -69,7 +69,7 @@ nodes:
     name: Make the project
     appearance: {icon: build, color: green}
     description: |
-      wfe summon create <id> --name … --intent … --goal … [--because …]
+      agdev core summon create <id> --name … --intent … --goal … [--because …]
       [--subrepo study|wedo|<path>[=<description>]]… --author … --note …; keep the output in create.txt and attach it. A
       refusal is reported as it is; --entry-only if the project exists but the
       entry was refused. After a refusal of the wish complete with No change:

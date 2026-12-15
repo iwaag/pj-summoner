@@ -4,23 +4,23 @@ A `propose` run serves one request: "these are my wishes; which projects should 
 have?" It may come from a new installation that has only the summoner, or from one that has many
 projects. You always start from what the installation has now.
 
-Work in the nodes: start a node (`wfe run start`) when you begin its work, write and attach its
-artifact (`wfe run attach <run> <file> --node <node> --title …`), complete it with a short concrete
-outcome, then start the next. **Your first action is `wfe run start <run> gather`**, before you read
+Work in the nodes: start a node (`agdev core run start`) when you begin its work, write and attach its
+artifact (`agdev core run attach <run> <file> --node <node> --title …`), complete it with a short concrete
+outcome, then start the next. **Your first action is `agdev core run start <run> gather`**, before you read
 anything: the node times are how the person follows you, and reading, deciding and writing first
 and recording the nodes afterwards in a batch hides the work. The run folder is `devdocs/runs/propose/<run-id>/`; write artifacts
 there. Use `$AGDEV_WORKSPACE` for scratch (catalog clones).
 
 ## gather (study)
 
-1. Read the request: `request.md` in the run folder (`braindump.md` when the installation's core is older than the rename), and who wrote it (`wfe run show <run>`:
+1. Read the request: `request.md` in the run folder (`braindump.md` when the installation's core is older than the rename), and who wrote it (`agdev core run show <run>`:
    the input's author). That person is the **requester**.
-2. The catalog: `wfe catalog status` (repository, head commit, this installation's plan, braindumps
+2. The catalog: `agdev core catalog status` (repository, head commit, this installation's plan, braindumps
    with their reviews, the projects registered here and their grounds), and every braindump in full
-   with its review (`wfe catalog braindump show <path>`, `wfe catalog review show <path>`).
-3. The plan: `wfe catalog plan show <plan>` and its file as YAML (`wfe catalog plan show <plan> --json`
+   with its review (`agdev core catalog braindump show <path>`, `agdev core catalog review show <path>`).
+3. The plan: `agdev core catalog plan show <plan>` and its file as YAML (`agdev core catalog plan show <plan> --json`
    holds the text). No plan named: say so; the proposal will be a new plan (below).
-4. What is in effect: `wfe summon status`.
+4. What is in effect: `agdev core summon status`.
 5. The catalogs the request and the braindumps point at (guide, "Catalogs"), each pinned to the
    commit you read. For each project you may propose, read its README at the catalog's commit
    (`https://raw.githubusercontent.com/<owner>/<repo>/<commit>/README.md` on GitHub): what it
@@ -43,7 +43,7 @@ there. Use `$AGDEV_WORKSPACE` for scratch (catalog clones).
    - every existing entry as it is (rule 3), then the added entries: `project`, `source`, `commit`,
      `roles` from the catalog, `state: summoned`, `because` from this installation's braindumps,
      including the one you offer (rule 6), and a `note` naming the catalog URL and commit.
-3. `wfe catalog plan check proposal.yaml`. The only issue allowed is a `because` naming the braindump
+3. `agdev core catalog plan check proposal.yaml`. The only issue allowed is a `because` naming the braindump
    this proposal adds (it does not exist yet). Fix anything else.
 4. Write `proposal.md` (below), attach both files, complete with one line: what is added, kept,
    uncovered.
@@ -64,7 +64,7 @@ there. Use `$AGDEV_WORKSPACE` for scratch (catalog clones).
 7. **New braindump** — when a wish exists only in the request (covered or not): the path and the
    full text that would be added, author the requester.
 8. **If you agree / if not** — on agreement: the braindump added, the plan written to the catalog, and
-   `wfe summon apply` (what it acquires, registers and wires). On "change …": a revised proposal.
+   `agdev core summon apply` (what it acquires, registers and wires). On "change …": a revised proposal.
    On decline: nothing is written.
 
 ## agree (do)
@@ -73,13 +73,13 @@ there. Use `$AGDEV_WORKSPACE` for scratch (catalog clones).
   braindump, nothing would be written: complete `No change: <why in one line>` without asking, and
   go on (apply completes `No change` too).
 - Otherwise ask the requester, from this node:
-  `wfe run ask <run> agree --to person --question "<the question>"`. The question says in a few
+  `agdev core run ask <run> agree --to person --question "<the question>"`. The question says in a few
   lines what would be added (projects, roles, braindump), that `proposal.md` and `proposal.yaml` in
   the run folder hold the details, and what each answer leads to: **agree** (apply now), **change …**
   (a revised proposal), **decline** (nothing written). Wait; the answer resumes you here.
 - Take the answer up and act on it:
   - *agree*: complete with who agreed and their words in short.
-  - *change*: `wfe run adjust <run> --completing agree --outcome "Changes asked: …"` adding
+  - *change*: `agdev core run adjust <run> --completing agree --outcome "Changes asked: …"` adding
     `propose-2` (do) → `agree-2` (do) before `apply`, with the person's words as the reason. Do the
     same work there. Repeat while changes are asked.
   - *decline* (or anything that is not agreement): complete `Declined: <their words>`. Apply
@@ -91,18 +91,18 @@ there. Use `$AGDEV_WORKSPACE` for scratch (catalog clones).
 Only after agreement to the exact `proposal.yaml` last presented. Otherwise complete
 `No change: <declined | nothing to propose>` and go to record.
 
-1. The new braindump, if any: `wfe catalog braindump add <path> --file <file> --author "<requester>"`.
-2. Set `grounds` in `proposal.yaml` to the catalog head now (`wfe catalog status --json`, `head`). Edit
+1. The new braindump, if any: `agdev core catalog braindump add <path> --file <file> --author "<requester>"`.
+2. Set `grounds` in `proposal.yaml` to the catalog head now (`agdev core catalog status --json`, `head`). Edit
    the line with your file-editing tool or a short `python3` rewrite, not `sed -i` (its syntax
-   differs between systems). Read the line back, then `wfe catalog plan check proposal.yaml` (no
+   differs between systems). Read the line back, then `agdev core catalog plan check proposal.yaml` (no
    issues).
-3. `wfe catalog plan put proposal.yaml --author "<the person who agreed>"`; when the installation had
-   no plan, `wfe catalog plan use <name>`. `wfe catalog plan show <name>` must show `grounds` = the head
+3. `agdev core catalog plan put proposal.yaml --author "<the person who agreed>"`; when the installation had
+   no plan, `agdev core catalog plan use <name>`. `agdev core catalog plan show <name>` must show `grounds` = the head
    you set; if not, correct the file and put it again.
-4. `wfe summon apply --yes` (it shows the dry run, then applies). Keep its output in `apply.txt`.
+4. `agdev core summon apply --yes` (it shows the dry run, then applies). Keep its output in `apply.txt`.
    A refused or failed entry is reported, not repaired by other means: apply can be run again, and
    continues where it stopped.
-5. `wfe summon status`; append it to `apply.txt` and attach.
+5. `agdev core summon status`; append it to `apply.txt` and attach.
 
 Nothing is restarted after apply: the observer takes the recovery role from `roles.json` at its next
 look (apply prints an `observer:` line when that role changed). Do not ask anyone to restart a

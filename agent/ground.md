@@ -1,26 +1,26 @@
 # Which braindump grounds which project: the ground workflow
 
 A **link** is one item of a project's `because`: braindump → project. It says that this braindump
-is a reason the project is here (agdev user_catalog p7; `workflow_editor/docs/mycatalog.md`
+is a reason the project is here (agdev user_catalog p7; `core/docs/mycatalog.md`
 *Links*). This workflow **suggests** the links for the whole catalog at one commit. The owner
 agrees per link on the Catalog page (**OK**, **No**, **OK to all**), and only that writes a
 `because`. You write none.
 
-> **Never read `braindumps/archive/`.** Not on Gitea, not in a clone, not through `wfe catalog`,
+> **Never read `braindumps/archive/`.** Not on Gitea, not in a clone, not through `agdev core catalog`,
 > not the archive folder's `README.md`, not an earlier run's record that reproduces it. The archive
 > holds an earlier mapping of braindumps to projects. Your suggestion is compared with it
 > afterwards, and the comparison is worth something only when you did not see it. If you come
 > upon archived content by accident, stop reading it and say so in `outcome.md`.
 
-Work in the nodes as in every run: **your first action is `wfe run start <run> read`**; write each
+Work in the nodes as in every run: **your first action is `agdev core run start <run> read`**; write each
 node's artifact in the run folder (`devdocs/runs/ground/<run-id>/`), attach it
-(`wfe run attach <run> <file> --node <node> --title …`), complete the node with a short concrete
+(`agdev core run attach <run> <file> --node <node> --title …`), complete the node with a short concrete
 outcome, then start the next. The request is `request.md` in the run folder.
 
 What you never do here: adopt a rule or answer a statement; add or remove a project; write or change a summonplan, `projects.yaml` or
 any `because`; write a review or the index; set or propose tags; edit, rename or archive a
 braindump; agree or decline a link; request another run. Your **only write to the installation**
-is `wfe catalog links suggest`.
+is `agdev core catalog links suggest`.
 
 ## What a link needs
 
@@ -84,7 +84,7 @@ The same reading answers a third question: **what does a braindump state about a
 of a project?** agdev's `rules.yaml` has a rule about the *content* `runs` (run records: the
 history of a run, its request and its report), `workflows` or `episodes` (development episodes),
 for one project or for all (`mycatalog.md`, *Rules on run records, workflows and
-episodes*, in agdev's `workflow_editor/docs/`). Look for a sentence that says which run records,
+episodes*, in agdev's `core/docs/`). Look for a sentence that says which run records,
 workflows or episodes are worth publishing, or must stay local. Example: a run that develops a
 workflow or a script carries the project's intent and is worth keeping public; a run that only
 uses an established workflow is not worth publishing and must not be published without intent.
@@ -114,29 +114,29 @@ uses an established workflow is not worth publishing and must not be published w
 
 ## read (study)
 
-1. `wfe catalog status`: the **head commit** (as printed; the short form is accepted). It is "the catalog commit read" for this
+1. `agdev core catalog status`: the **head commit** (as printed; the short form is accepted). It is "the catalog commit read" for this
    run: everything you quote is the text at that commit. Also the braindumps, this installation's
    plan and "Projects".
-2. **The projects**: every entry of this installation's plan (`wfe catalog plan show <plan>`: its
+2. **The projects**: every entry of this installation's plan (`agdev core catalog plan show <plan>`: its
    state, roles, note and present `because`) and every project of the catalog's `projects.yaml`
-   (`wfe catalog status`). A project in both is one project. For each:
-   - `wfe catalog why <project>`: the links it has now;
-   - `wfe projects show <project>`: its intent, goals and workflows;
+   (`agdev core catalog status`). A project in both is one project. For each:
+   - `agdev core catalog why <project>`: the links it has now;
+   - `agdev core projects show <project>`: its intent, goals and workflows;
    - its README only when the intent does not tell you what it does
-     (`wfe projects read <project> README.md`);
+     (`agdev core projects read <project> README.md`);
    - the plan entry's roles and note.
 
    A project that is not acquired here (no workspace) is read from its plan entry and its
    `projects.yaml` description; say in `reading.md` that this was all.
 3. **The braindumps**: every braindump of the catalog, for each
-   `wfe catalog braindump show <path>` (the text, the projects it grounds now) and
-   `wfe catalog review show <path>` (what became real, where). List what the braindump asks: each
+   `agdev core catalog braindump show <path>` (the text, the projects it grounds now) and
+   `agdev core catalog review show <path>` (what became real, where). List what the braindump asks: each
    sentence that wants something to exist or to happen, or that names a project. Keep the owner's
    words. Braindumps tagged `mybraindump` are the owner's conventions about braindumps and tags:
    they are braindumps like the others here, and usually ground no project.
 4. Write `reading.md`: the commit; per braindump the sentences that ask or name; per project one
    or two lines on what it does, and its present links. Attach it before you complete the node
-   (`wfe run attach <run> reading.md --node read --title "What was read"`). It quotes braindumps
+   (`agdev core run attach <run> reading.md --node read --title "What was read"`). It quotes braindumps
    that are in the catalog, which is fine: this run reads no draft.
 5. Complete `read` with the head and the counts (braindumps, projects).
 
@@ -189,7 +189,7 @@ uses an established workflow is not worth publishing and must not be published w
    }
    ```
 
-   `braindump` is the braindump's path as `wfe catalog status` prints it; `project` is the id in
+   `braindump` is the braindump's path as `agdev core catalog status` prints it; `project` is the id in
    the plan or in `projects.yaml`. Empty lists are written as `[]`; no licence stated: leave
    `licence` out. An item with `content` (`runs`, `workflows` or `episodes`) is a statement on
    that content, with `follows` `suggest-publish` or `never-publish`; add `"project": "<id>"` when
@@ -198,7 +198,7 @@ uses an established workflow is not worth publishing and must not be published w
 3. Send it. This is the only write:
 
    ```sh
-   wfe catalog links suggest --file suggestion.json --head <full head commit> \
+   agdev core catalog links suggest --file suggestion.json --head <full head commit> \
      --author summoner-agent --run summoner/ground/<run>
    ```
 
@@ -209,12 +209,12 @@ uses an established workflow is not worth publishing and must not be published w
    `follows` is not `never-publish` or `publish`, a statement with a `content` that is not `runs`,
    `workflows` or `episodes` or whose `follows` is not `suggest-publish` or `never-publish`, or
    whose quote is not in the text. It says which item and
-   why: correct `suggestion.json` (copy the quote again from `wfe catalog braindump show`, or
+   why: correct `suggestion.json` (copy the quote again from `agdev core catalog braindump show`, or
    leave the link out when it has no sentence) and send it again. Do not change `--head` to make a
    quote fit: when the catalog moved while you worked, read the changed braindumps again at the
    new head and say so in `outcome.md`.
 4. The suggestion now waits for the owner on the Catalog page; a newer suggestion replaces it.
-   Nothing was written to any `because`, and you agree nothing (`wfe catalog links agree` and
+   Nothing was written to any `because`, and you agree nothing (`agdev core catalog links agree` and
    `decline` are the owner's).
 5. Write `outcome.md`: the head; what the service answered (links kept, links left out because
    they exist); per project its suggested and dropped links in one line each; the uncovered; the
@@ -222,7 +222,7 @@ uses an established workflow is not worth publishing and must not be published w
    statements on run records, workflows and episodes (content, project or all, follows, the
    braindump) and the licence; what you could not read; and one line that you did not read `braindumps/archive/`.
    Attach `suggestion.json` and `outcome.md`
-   (`wfe run attach <run> suggestion.json --node suggest --title "The suggestion"`, and the same
+   (`agdev core run attach <run> suggestion.json --node suggest --title "The suggestion"`, and the same
    for `outcome.md`).
 6. Complete `suggest` with the head and the counts: links, drops, uncovered, ungrounded,
    statements (private, public, and on runs, workflows or episodes with their `suggest-publish` and

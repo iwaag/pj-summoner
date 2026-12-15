@@ -8,7 +8,7 @@ repository becomes `pj-<id>`), `name`, `intent` (two or three sentences in the p
 the braindump's when there is one), two or three `goals`, the grounds (`because`; a cluster ground is
 `cluster:braindumps/episodes/<path>/braindump.md`; **none** when no braindump says anything about
 the wish: write "no ground: <whose words, where>" instead), and the first workflows: `freework`
-always (`wfe create` makes it); any other only when the words name a repeated kind of work, and then
+always (`agdev core create` makes it); any other only when the words name a repeated kind of work, and then
 only as a suggestion in `proposal.md`, not created in this run; the sub-repositories the words ask for
 (`study` → `study/study-<id>`, `wedo` → `wedo/wedo-<id>`, or another path) with one line each on
 what goes there. Write `proposal.md`.

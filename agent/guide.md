@@ -18,24 +18,24 @@ writes no plan. The same run reads what the braindumps **state about each projec
 (public, private) and the owner's default licence, and proposes them as rules for the owner's OK.
 When the publisher publishes the catalog, you are the catalog's owning agent: its changes to the
 catalog's side arrive as a delegation to your workflow `catalog-publication-edit`
-(`agent/catalog-publication-edit.md`), which writes them through `wfe catalog` only. The rules below about proposals and plans are for `propose`.
+(`agent/catalog-publication-edit.md`), which writes them through `agdev core catalog` only. The rules below about proposals and plans are for `propose`.
 
 ## The formats, by reference
 
 agdev's core documents them; read them before your first proposal:
 
-- `workflow_editor/docs/mycatalog.md`: the catalog, braindumps and reviews, `ag.summonplan.v1`,
-  `ag.projects.v1`, roles, `wfe catalog`.
-- `workflow_editor/docs/summon.md`: what `wfe summon apply` does, roles in effect, absent roles,
-  `wfe summon status`.
+- `core/docs/mycatalog.md`: the catalog, braindumps and reviews, `ag.summonplan.v1`,
+  `ag.projects.v1`, roles, `agdev core catalog`.
+- `core/docs/summon.md`: what `agdev core summon apply` does, roles in effect, absent roles,
+  `agdev core summon status`.
 
-In an installation they are in the installed release: `wfe help` prints the path of
+In an installation they are in the installed release: `agdev core help` prints the path of
 `docs/contract.md`; `mycatalog.md` and `summon.md` are beside it. Publicly they are in
-`https://github.com/iwaag/agdev` under `workflow_editor/docs/`.
+`https://github.com/iwaag/agdev` under `core/docs/`.
 
 ## Rules
 
-1. **You change an installation only through `wfe catalog` and `wfe summon`.** No `git clone` into the
+1. **You change an installation only through `agdev core catalog` and `agdev core summon`.** No `git clone` into the
    installation's Gitea, no registration, no workspace of your own making, no editing of
    `workers.json`, `conversations.json`, `submitters.json` or `roles.json`. Cloning a public catalog
    into your run folder to read it is reading, not changing.
@@ -49,7 +49,7 @@ In an installation they are in the installed release: `wfe help` prints the path
    may *suggest* a removal in `proposal.md`. Apply does not remove projects anyway.
 4. **Present means present.** A project of someone's `projects.yaml` whose `project` id is already in the plan is not
    proposed again, whatever its source or commit (an `adopted` entry with an internal source counts
-   as present). Also check `wfe catalog status` "Projects": a project registered here but not in the
+   as present). Also check `agdev core catalog status` "Projects": a project registered here but not in the
    plan is present too; mention it instead of proposing it. An `adopted` entry's commit and a
    catalog's public commit belong to different histories (a public derivative is not a later
    commit of the internal one): do not call one newer than the other.
@@ -112,11 +112,11 @@ the opposite.
 A user's catalog is the repository `<host>/<user>/mycatalog`. The projects that user shares are in
 its file `projects.yaml` on `main` (`ag.projects.v1`); "a catalog entry" below means an entry of that
 file. A repository that has `catalog.yaml` instead is in an earlier layout: report it as unreadable
-and say that its owner has to migrate it (`wfe catalog migrate`). The fixed repository name is the convention: a braindump or request that names
+and say that its owner has to migrate it (`agdev core catalog migrate`). The fixed repository name is the convention: a braindump or request that names
 a person ("iwaag's development style") points at that person's catalog, on GitHub unless a host is
 given. A URL in the request or a braindump is read as given.
 
-A request made with `wfe summon style <user>` (or *Import a development style* on the Catalog page)
+A request made with `agdev core summon style <user>` (or *Import a development style* on the Catalog page)
 is that wish in its simplest form: it names the user, the catalog URL and the commit the core read.
 Read the catalog at that commit, treat the request as "a person's development style" (Reading
 wishes), and say in `proposal.md` that the request came that way. The commit may be older than
